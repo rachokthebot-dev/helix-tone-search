@@ -1,16 +1,22 @@
-# Helix Tone Search
+# Helix Tone Search — find Line 6 Helix presets by band, song or tone
 
-Semantic search over the [Line 6 CustomTone](https://line6.com/customtone/browse/helix/)
-Helix preset marketplace, whose own search is weak. Find presets by **band or song**
-first, then narrow by gear, genre, or feel — e.g. `nirvana`, `metallica enter sandman`,
-`gilmour lead`, `ambient clean delay`, `djent high-gain`.
+**A better search for Line 6 CustomTone.** Semantic search over ~9,700 Helix, Helix LT,
+Helix Rack and Helix Native presets. Type a band, a song, a guitarist or a
+feel and get matching tones, ranked by downloads. Examples: `nirvana`,
+`metallica enter sandman`, `gilmour lead`, `ambient clean delay`, `djent high-gain`.
+
+**▶ Search presets:** https://rachokthebot-dev.github.io/helix-tone-search/
+
+[![Helix Tone Search results for "nirvana": preset cards with downloads, snapshots, amp model and genre/tone tags, plus device and genre filters](docs/screenshots/search-results.webp)](https://rachokthebot-dev.github.io/helix-tone-search/)
+
+CustomTone's own search is weak, so this indexes the [Line 6 CustomTone](https://line6.com/customtone/browse/helix/)
+Helix catalog and lets you find presets by **band or song** first, then narrow by gear,
+genre, or feel.
 
 **Fully serverless.** A local Python pipeline scrapes, enriches, and embeds the catalog
 into three static files. The browser runs semantic search entirely client-side — there
 is no backend and no database server. Results deep-link back to CustomTone; the presets
 themselves stay on Line 6's cloud, where you download while logged in.
-
-Covers **~8,900 Helix-family tones** (Helix, Helix LT, Rack, Native).
 
 ## How it works
 
@@ -30,7 +36,7 @@ Rank Fusion with a MiniSearch keyword index. **Exact band/song matches always ra
 first** (grouped by downloads), ahead of semantic neighbors. Filters for device, genre,
 and min-downloads persist in `localStorage` across sessions.
 
-## Enrichment
+## LLM enrichment: genres, tone tags and band names
 
 The scraped fields are messy — uploaders type `Rock (Classic, Hard, Progressive)` for
 style, spell bands five different ways (`MUSE`, `Muse`), and cram several bands into one
@@ -62,7 +68,7 @@ tones whose `style` maps cleanly, and only calls the model when there's real wor
 All of these feed the browser search index (so `GNR`, `Guns N Roses`, and multi-band presets
 all match), the embedding text, the color-coded genre families, and the genre facet.
 
-## Search & UI
+## Search features: hybrid semantic + keyword ranking
 
 - **Band / song / artist first.** Exact band, song, or guitarist matches float to the top
   (grouped by downloads), ahead of everything else — the primary use case. Normalized band
@@ -94,7 +100,7 @@ Reverse-engineered constraints that shape the crawler:
   *is* a real, device-scoped filter. `backfill_bands.py` uses it to pull every Helix tone
   for each band already in the index, plus a curated list of ~300 popular bands — this is
   what reaches an artist's older, low-download covers the sort windows never page to.
-- Browse windows + band backfill together land at **~8,900 unique tones**.
+- Browse windows + band backfill together land at **~9,700 unique tones**.
 - **robots.txt `Crawl-delay: 10`** — respected by default.
 - **Ratings are JS-rendered** and absent from the server HTML, so ranking uses
   **downloads** as the popularity signal.
@@ -148,3 +154,7 @@ CustomTone with the crawler respecting `robots.txt` (`Crawl-delay: 10`). The pre
 themselves are **never downloaded or redistributed here** — results deep-link to CustomTone,
 where the presets remain the copyright of their authors. Review Line 6 / Yamaha's
 [Terms of Use](https://yamahaguitargroup.com/termsofuse) before any public or commercial use.
+
+## License
+
+Code is MIT, see [`LICENSE`](LICENSE). The catalog metadata in `web/data/` comes from Line 6 CustomTone and is not covered by that license; see above.
