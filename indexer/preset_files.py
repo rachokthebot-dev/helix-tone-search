@@ -11,7 +11,7 @@ import os
 import re
 from pathlib import Path
 
-LIBRARY = Path(os.environ.get("HELIX_LIBRARY", Path.home() / "helix-library")) / "presets"
+LIBRARY = Path(os.environ.get("HELIX_LIBRARY", Path.home() / "claude/data/helix-library")) / "presets"
 
 
 # Effect blocks present in the chain, named as the Feature facet already names them.
